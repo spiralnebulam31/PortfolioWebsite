@@ -94,8 +94,8 @@ const Hero = () => {
             </a>
 
             <a
-              href="/Anastasia_Adamoudi_Resume_2026-10-01.pdf"
-              download="Anastasia_Adamoudi_Resume_2026-10-01.pdf"
+              href="/Anastasia_Adamoudi_Resume_2026-12-03.pdf"
+              download="Anastasia_Adamoudi_Resume_2026-12-03.pdf"
               target="_blank"
               rel="noreferrer"
               aria-label="Download resume"
