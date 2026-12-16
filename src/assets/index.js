@@ -21,7 +21,7 @@ import planet2Raw from "./planet2.png";
 import rocketRaw from "./rocket.png";
 import astronautMoonRaw from "./astronaut-moon.png";
 
-import photo1Raw from "./photos/photo1.png";
+import photo1Raw from "./photos/photo1.jpeg";
 import photo2Raw from "./photos/photo2.jpeg";
 import photo3Raw from "./photos/photo3.jpeg";
 import photo4Raw from "./photos/photo4.jpeg";
