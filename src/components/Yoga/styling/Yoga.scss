@@ -1,0 +1,303 @@
+@use "../../../scss/globals/variables" as vars;
+@use "../../../scss/globals/mixins" as mix;
+@use "./tokens" as yoga;
+
+// The yoga palette: Stormy Teal, Shadow Grey, Old Gold and Seashell, plus
+// lighter tints of the teal and gold.
+:root {
+  --yoga-color-teal:        #026b79;
+  --yoga-color-teal-light:  #cfe6e9;
+  --yoga-color-shadow:      #2c252b;
+  --yoga-color-gold:        #deba2b;
+  --yoga-color-gold-light:  #f6e7ae;
+  --yoga-color-seashell:    #fcf0ed;
+}
+
+// The global reset paints <body> from the web dev theme (purple in dark,
+// lilac in light). On yoga pages, repaint it so overscroll, the area behind
+// the fixed navbar and the modal portals all sit on the yoga palette.
+:root:has(.yoga) {
+  color-scheme: light;
+}
+
+body:has(.yoga) {
+  background: yoga.color(seashell);
+  color: yoga.color(shadow);
+
+  // The reset's focus ring uses the web dev site's purple. Modals render in
+  // a portal outside .yoga, so this is scoped to body to reach them too.
+  a:focus-visible,
+  button:focus-visible {
+    outline-color: yoga.color(teal);
+  }
+}
+
+// Roughly the navbar's height, so in-page links don't hide a section's
+// title underneath it.
+$navbar-offset: vars.rem(88);
+
+.yoga {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  &__skip-link {
+    position: fixed;
+    top: vars.rem(8);
+    left: vars.rem(8);
+    z-index: calc(#{vars.z-index(modal)} + 1);
+    padding: vars.rem(8) vars.rem(16);
+    border-radius: vars.radius(lg);
+    background: yoga.color(teal);
+    color: yoga.color(seashell);
+    font-weight: 700;
+    transform: translateY(-200%);
+
+    &:focus-visible {
+      transform: translateY(0);
+    }
+  }
+
+  // No top padding: the navbar is sticky (it takes up its own space in the
+  // flow), so the page starts exactly at its bottom edge.
+  &__main {
+    flex: 1;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  // The wheel photo, shown whole at its own shape (--hero-aspect, set in
+  // YogaPage.jsx), so the full asana is always in view and nothing is
+  // cropped.
+  // - Below lg the text sits on seashell above the photo; the photo's
+  //   faded top edge lets it flow on from there.
+  // - From lg up the text sits over the sky. The sky keeps its original
+  //   colour (no wash): dark grey measures at least 4.7:1 against the sky's
+  //   top 35%, so the text must stay within that band; check this if the
+  //   photo or text sizes change.
+  &__hero {
+    position: relative;
+    text-align: center;
+  }
+
+  &__hero-media {
+    position: relative;
+    aspect-ratio: var(--hero-aspect);
+
+    // Seashell fades so the photo blends into the page. The top one is
+    // strong behind the text (which ends about 30% down from lg up) and
+    // clears by 38%. The bottom one is eased (gentle at first, solid only
+    // at the very end) so there's no visible line where the photo stops.
+    // The pose sits between about 40% (top of the back) and 83% (hands on
+    // the mat), so it's never tinted.
+    &::after {
+      content: "";
+      position: absolute;
+      // 1px past the bottom, so no sliver of photo shows below the fade
+      // when the box lands on a fractional pixel height.
+      inset: 0 0 -1px;
+      background: linear-gradient(
+        to bottom,
+        yoga.color(seashell) 0%,
+        color-mix(in srgb, yoga.color(seashell) 92%, transparent) 20%,
+        color-mix(in srgb, yoga.color(seashell) 55%, transparent) 30%,
+        transparent 38%,
+        transparent 83%,
+        color-mix(in srgb, yoga.color(seashell) 20%, transparent) 88%,
+        color-mix(in srgb, yoga.color(seashell) 55%, transparent) 93%,
+        color-mix(in srgb, yoga.color(seashell) 88%, transparent) 97%,
+        yoga.color(seashell) 99%
+      );
+    }
+  }
+
+  // Positioned by next/image's `fill`; the box has the photo's own shape,
+  // so `cover` doesn't crop anything.
+  &__hero-image {
+    object-fit: cover;
+  }
+
+  &__hero-content {
+    @include mix.content-container;
+    padding: vars.rem(40) vars.rem(24) vars.rem(32);
+
+    @include mix.respond-to(lg) {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      padding: vars.rem(32) vars.rem(24) 0;
+    }
+
+    @include mix.respond-to(xl) {
+      padding-top: vars.rem(48);
+    }
+  }
+
+  // Dark grey rather than teal: over the sky, teal only reaches 2:1.
+  &__eyebrow {
+    color: yoga.color(shadow);
+    font-size: vars.rem(14);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(16);
+    }
+  }
+
+  &__title {
+    margin-top: vars.rem(8);
+    color: yoga.color(shadow);
+    font-size: vars.rem(40);
+    font-weight: 800;
+    line-height: 1.15;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(56);
+    }
+
+    @include mix.respond-to(lg) {
+      font-size: vars.rem(72);
+    }
+  }
+
+  // Wide enough to stay on one line from lg up, so the hero text stays
+  // within the strongly faded top of the photo; wraps on smaller screens,
+  // where it sits above the photo anyway.
+  &__tagline {
+    max-width: vars.rem(780);
+    margin: vars.rem(16) auto 0;
+    color: yoga.color(shadow);
+    font-size: vars.rem(18);
+    line-height: 1.5;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(22);
+    }
+  }
+
+  // Short gold rule under each heading: decoration only, so the gold's low
+  // contrast on seashell doesn't matter here.
+  &__rule {
+    display: block;
+    width: vars.rem(64);
+    height: vars.rem(4);
+    margin: vars.rem(20) auto 0;
+    border-radius: vars.radius(full);
+    background: yoga.color(gold);
+  }
+
+  &__section {
+    scroll-margin-top: $navbar-offset;
+    padding: vars.rem(64) vars.rem(24);
+
+    // Alternate sections get the light teal tint, so each reads as its own band.
+    &--tinted {
+      background: yoga.color(teal-light);
+    }
+  }
+
+  &__section-inner {
+    @include mix.content-container;
+    text-align: center;
+  }
+
+  &__section-title {
+    color: yoga.color(teal);
+    font-size: vars.rem(32);
+    font-weight: 700;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(44);
+    }
+  }
+
+  // A section's opening paragraph, under its title.
+  &__intro {
+    max-width: vars.rem(720);
+    margin: vars.rem(24) auto 0;
+    font-size: vars.rem(18);
+    line-height: 1.7;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(20);
+    }
+  }
+
+  // Cards (Teaching Approach): one column on phones, two from md up.
+  // Seashell with a gold top edge, matching the popups, so they stand out
+  // on the section's light teal band.
+  &__cards {
+    display: grid;
+    gap: vars.rem(20);
+    max-width: vars.rem(960);
+    margin: vars.rem(40) auto 0;
+
+    @include mix.respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: vars.rem(24);
+    }
+  }
+
+  &__card {
+    padding: vars.rem(28) vars.rem(24);
+    border-top: vars.rem(4) solid yoga.color(gold);
+    border-radius: vars.radius(xl);
+    background: yoga.color(seashell);
+    box-shadow: 0 vars.rem(4) vars.rem(12) rgba(44, 37, 43, 0.08);
+  }
+
+  &__card-title {
+    color: yoga.color(teal);
+    font-size: vars.rem(20);
+    font-weight: 700;
+  }
+
+  &__card-text {
+    margin-top: vars.rem(8);
+    line-height: 1.6;
+  }
+
+  // Qualifications as pill-shaped tags, stacked one per line and centred.
+  // align-items: center keeps each pill only as wide as its own text.
+  &__chips {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: vars.rem(12);
+    margin-top: vars.rem(24);
+  }
+
+  &__chip {
+    padding: vars.rem(8) vars.rem(18);
+    border: vars.rem(2) solid yoga.color(teal);
+    border-radius: vars.radius(full);
+    background: yoga.color(seashell);
+    color: yoga.color(shadow);
+    font-weight: 600;
+  }
+
+  &__contact-intro {
+    max-width: vars.rem(640);
+    margin: vars.rem(24) auto 0;
+    font-size: vars.rem(18);
+    line-height: 1.6;
+  }
+
+  &__text-link {
+    color: yoga.color(teal);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: vars.rem(3);
+    // The email address is long; let it wrap on narrow screens.
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: yoga.color(shadow);
+    }
+  }
+}

@@ -1,9 +1,13 @@
-@use "../../scss/globals/variables" as vars;
-@use "../../scss/globals/mixins" as mix;
+@use "../../../scss/globals/variables" as vars;
+@use "../../../scss/globals/mixins" as mix;
 @use "./tokens" as yoga;
 
+// Sticky rather than fixed: it stays at the top while scrolling but keeps
+// its own space in the page, so the content below always starts right at
+// its bottom edge, however tall it is (e.g. when the name wraps on a
+// narrow phone).
 .yoga-navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
   width: 100%;
   z-index: vars.z-index(modal);

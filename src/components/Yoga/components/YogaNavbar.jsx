@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { yogaNavLinks } from "./constants.js";
-import "./YogaNavbar.scss";
+import { yogaNavLinks } from "../data/constants.js";
+import "../styling/YogaNavbar.scss";
 
 const YogaNavbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);

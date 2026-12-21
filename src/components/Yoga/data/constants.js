@@ -1,0 +1,65 @@
+// The yoga subsite's sections, in page order. `id` is the section's anchor
+// (/my-yoga-journey#qualifications), `title` the menu label and `heading`
+// the section's own title.
+export const yogaNavLinks = [
+  {
+    id: "about-me",
+    title: "About Me",
+    heading: "About Me",
+  },
+  {
+    id: "teaching-approach",
+    title: "Teaching Approach",
+    heading: "Teaching Approach",
+  },
+  {
+    id: "qualifications",
+    title: "Qualifications",
+    heading: "Qualifications",
+  },
+  {
+    id: "upcoming",
+    title: "Upcoming",
+    heading: "Upcoming Classes & Events",
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    heading: "Get in Touch",
+  },
+];
+
+export const yogaStyles = ["Hatha", "Vinyasa", "Ashtanga", "Aerial Yoga"];
+
+// Teaching Approach section: an intro, then one card per principle.
+export const teachingApproachIntro =
+  "My years as a professional carer taught me how much it matters that everyone feels included, in movement as much as anywhere else. That belief is at the heart of how I teach.";
+
+export const teachingPrinciples = [
+  {
+    title: "Welcoming to every level",
+    text: "Yoga should feel welcoming and accessible, whether you’re stepping onto the mat for the first time or have practised for years.",
+  },
+  {
+    title: "At your own pace",
+    text: "I encourage you to explore movement at your own pace, listening to your body rather than keeping up with anyone else.",
+  },
+  {
+    title: "Breath, mindful movement and challenge",
+    text: "The breath guides every movement, and we breathe and move to prepare both body and mind for stillness. Each practice finds a balance between breath, mindful movement and physical challenge.",
+  },
+  {
+    title: "A supportive space",
+    text: "I create a supportive environment where you can feel comfortable exploring your practice. Follow the movements that feel right for your own body, and I’ll help with alignment and modifications whenever you need them. There’s no right or wrong, only ways we can explore together to find what works best for you. After all, the Yoga Sutras describe asana as steady and comfortable: sthira sukham asanam.",
+  },
+];
+
+export const yogaQualifications = [
+  "200 hours Hatha, Vinyasa, Ashtanga",
+  "50 hours Aerial Yoga",
+];
+
+export const yogaEmail = "anastasiaadamoudi@gmail.com";
+
+// Shown in the footer, next to the email link.
+export const yogaInstagramUrl = "https://www.instagram.com/cosmicwanderer.m31/";
