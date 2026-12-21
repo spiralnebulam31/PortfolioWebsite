@@ -1,0 +1,93 @@
+/**
+ * Shared styling for the yoga subsite's popups (privacy and accessibility),
+ * passed to react-responsive-modal through its `classNames` prop.
+ *
+ * Selectors are paired with the library's own classes so they outrank its
+ * styles.css whatever order the two stylesheets load in.
+ */
+@use "../../scss/globals/variables" as vars;
+@use "./tokens" as yoga;
+
+.react-responsive-modal-overlay.yoga-modal__overlay {
+  background: color-mix(in srgb, yoga.color(shadow) 70%, transparent);
+}
+
+.react-responsive-modal-modal.yoga-modal__panel {
+  max-width: vars.rem(720);
+  padding: vars.rem(32) vars.rem(24) vars.rem(24);
+  border-top: vars.rem(6) solid yoga.color(gold);
+  border-radius: vars.radius(2xl);
+  background: yoga.color(seashell);
+  box-shadow: vars.shadow(2xl);
+  color: yoga.color(shadow);
+
+  // CloseIcon's bars, recoloured from the web dev palette.
+  .modal__close-icon {
+    color: yoga.color(teal);
+
+    &:hover {
+      color: yoga.color(shadow);
+    }
+  }
+}
+
+.yoga-modal {
+  &__title {
+    margin-bottom: vars.rem(16);
+    padding-inline: vars.rem(32);
+    color: yoga.color(teal);
+    font-size: vars.rem(24);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &__heading {
+    margin-top: vars.rem(16);
+    margin-bottom: vars.rem(8);
+    color: yoga.color(teal);
+    font-size: vars.rem(18);
+    font-weight: 700;
+  }
+
+  &__text {
+    margin-bottom: vars.rem(8);
+    font-size: vars.rem(16);
+    line-height: 1.6;
+
+    &--centred {
+      text-align: center;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: vars.rem(6);
+    margin-bottom: vars.rem(8);
+    padding-left: vars.rem(20);
+    list-style: disc;
+    font-size: vars.rem(16);
+    line-height: 1.6;
+
+    // Gold bullets are decoration; the text beside them is the dark grey.
+    li::marker {
+      color: yoga.color(gold);
+    }
+  }
+
+  &__link {
+    color: yoga.color(teal);
+    font-weight: 600;
+    text-decoration: underline;
+
+    &:hover {
+      color: yoga.color(shadow);
+    }
+  }
+
+  &__meta {
+    margin-top: vars.rem(12);
+    font-size: vars.rem(14);
+    font-style: italic;
+  }
+}

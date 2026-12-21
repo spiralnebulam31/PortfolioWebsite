@@ -1,0 +1,155 @@
+@use "../../scss/globals/variables" as vars;
+@use "../../scss/globals/mixins" as mix;
+@use "./tokens" as yoga;
+
+.yoga-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: vars.z-index(modal);
+  background: yoga.color(seashell);
+  // Gold line along the bottom edge: decoration only.
+  border-bottom: vars.rem(3) solid yoga.color(gold);
+  box-shadow: 0 vars.rem(4) vars.rem(12) rgba(44, 37, 43, 0.08);
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: vars.rem(24);
+    width: 100%;
+    min-height: vars.rem(72);
+    padding: vars.rem(12) vars.rem(20);
+  }
+
+  &__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: vars.rem(10);
+    margin-right: auto;
+    font-size: vars.rem(16);
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(18);
+    }
+  }
+
+  &__name {
+    color: yoga.color(teal);
+    font-weight: 700;
+  }
+
+  &__divider {
+    color: yoga.color(gold);
+    font-weight: 700;
+  }
+
+  &__role {
+    color: yoga.color(shadow);
+    font-weight: 500;
+  }
+
+  // ── Desktop links ────────────────────────────────────────────────────────
+  &__links {
+    display: none;
+    gap: vars.rem(40);
+
+    @include mix.respond-to(lg) {
+      display: flex;
+    }
+  }
+
+  &__link {
+    color: yoga.color(shadow);
+    font-size: vars.rem(18);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: vars.rem(3);
+    text-underline-offset: vars.rem(6);
+    transition: color 150ms ease-in-out, text-decoration-color 150ms ease-in-out;
+
+    &:hover {
+      color: yoga.color(teal);
+      text-decoration-color: yoga.color(gold);
+    }
+  }
+
+  // ── Mobile toggle + menu ─────────────────────────────────────────────────
+  &__toggle {
+    position: relative;
+    z-index: calc(#{vars.z-index(modal)} + 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: vars.rem(6);
+    width: vars.rem(40);
+    height: vars.rem(40);
+    padding: vars.rem(6) vars.rem(4);
+    color: yoga.color(teal);
+
+    @include mix.respond-to(lg) {
+      display: none;
+    }
+  }
+
+  &__bar {
+    display: block;
+    width: 100%;
+    height: vars.rem(4);
+    border-radius: vars.radius(full);
+    background: currentColor;
+    transform-origin: center;
+    transition: transform 300ms ease-in-out, opacity 200ms ease-in-out;
+
+    // Outer bars meet in the middle (4px bar + 6px gap = 10px) and rotate
+    // into an X; the middle bar fades out.
+    .yoga-navbar__toggle--open & {
+      &:nth-child(1) {
+        transform: translateY(vars.rem(10)) rotate(45deg);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+
+      &:nth-child(3) {
+        transform: translateY(vars.rem(-10)) rotate(-45deg);
+      }
+    }
+  }
+
+  &__mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: vars.z-index(modal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    overscroll-behavior: contain;
+    background: yoga.color(seashell);
+
+    @include mix.respond-to(lg) {
+      display: none;
+    }
+  }
+
+  &__mobile-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: vars.rem(32);
+  }
+
+  &__mobile-link {
+    color: yoga.color(shadow);
+    font-size: vars.rem(24);
+    font-weight: 700;
+
+    &:hover {
+      color: yoga.color(teal);
+    }
+  }
+}

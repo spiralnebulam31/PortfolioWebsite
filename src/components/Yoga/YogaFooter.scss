@@ -1,0 +1,64 @@
+@use "../../scss/globals/variables" as vars;
+@use "../../scss/globals/mixins" as mix;
+@use "./tokens" as yoga;
+
+// Same seashell as the page, set apart by a thin gold line (decoration only).
+// Text is the dark grey, links the teal; both clear 4.5:1 on seashell.
+.yoga-footer {
+  padding: vars.rem(32) vars.rem(20);
+  background: yoga.color(seashell);
+  border-top: vars.rem(3) solid yoga.color(gold);
+  color: yoga.color(shadow);
+
+  &__body {
+    @include mix.content-container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: vars.rem(12);
+    text-align: center;
+  }
+
+  &__copyright {
+    font-weight: 700;
+  }
+
+  &__copyright-mark {
+    margin-inline: vars.rem(8);
+    color: yoga.color(teal);
+    font-size: vars.rem(14);
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: vars.rem(8);
+  }
+
+  // A <button> (it opens a popup), styled to read as a link. min-height
+  // keeps it at least 24px tall, so it's easy to tap.
+  &__legal-link {
+    min-height: vars.rem(24);
+    padding: 0;
+    color: yoga.color(teal);
+    font-size: vars.rem(14);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: vars.rem(2);
+    text-underline-offset: vars.rem(4);
+    transition: text-decoration-color 150ms ease-in-out;
+
+    &:hover {
+      text-decoration-color: yoga.color(gold);
+    }
+  }
+
+  &__legal-divider {
+    margin-inline: vars.rem(8);
+    color: yoga.color(gold);
+    font-weight: 700;
+  }
+}
