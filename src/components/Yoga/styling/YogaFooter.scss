@@ -2,11 +2,11 @@
 @use "../../../scss/globals/mixins" as mix;
 @use "./tokens" as yoga;
 
-// Same seashell as the page, set apart by a thin gold line (decoration only).
-// Text is the dark grey, links the teal; both clear 4.5:1 on seashell.
+// Light teal, set apart by a thin gold line (decoration only). Text is the
+// dark grey (11.5:1), links and icons the teal (4.8:1).
 .yoga-footer {
   padding: vars.rem(32) vars.rem(20);
-  background: yoga.color(seashell);
+  background: yoga.color(teal-light);
   border-top: vars.rem(3) solid yoga.color(gold);
   // The navbar's shadow, mirrored upwards. position: relative keeps it
   // painted over the section above.
@@ -41,7 +41,7 @@
   }
 
   // Icon-only links: a 44px round tap target with the icon centred. Hover
-  // fills the circle with the light teal, keeping the teal icon readable.
+  // fills the circle with seashell, which shows against the light teal.
   &__social {
     display: inline-flex;
     justify-content: center;
@@ -53,7 +53,7 @@
     transition: background-color 150ms ease-in-out;
 
     &:hover {
-      background: yoga.color(teal-light);
+      background: yoga.color(seashell);
     }
 
     &:focus-visible {
