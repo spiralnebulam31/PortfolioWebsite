@@ -5,7 +5,7 @@
  * Selectors are paired with the library's own classes so they outrank its
  * styles.css whatever order the two stylesheets load in.
  */
-@use "../../scss/globals/variables" as vars;
+@use "../../../scss/globals/variables" as vars;
 @use "./tokens" as yoga;
 
 .react-responsive-modal-overlay.yoga-modal__overlay {

@@ -2,8 +2,8 @@
 
 import "react-responsive-modal/styles.css";
 import { Modal } from "react-responsive-modal";
-import CloseIcon from "../shared/CloseIcon.jsx";
-import "./YogaModal.scss";
+import CloseIcon from "../../shared/CloseIcon.jsx";
+import "../styling/YogaModal.scss";
 
 // Same structure as the web dev site's statement (EU model accessibility
 // statement), rewritten for the yoga pages. The page is still being written,

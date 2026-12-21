@@ -3,10 +3,10 @@
 import { useState } from "react";
 import YogaPrivacyModal from "./YogaPrivacyModal.jsx";
 import YogaAccessibilityModal from "./YogaAccessibilityModal.jsx";
-import EmailIcon from "./EmailIcon.jsx";
-import InstagramIcon from "./InstagramIcon.jsx";
-import { yogaEmail, yogaInstagramUrl } from "./constants.js";
-import "./YogaFooter.scss";
+import EmailIcon from "./icons/EmailIcon.jsx";
+import InstagramIcon from "./icons/InstagramIcon.jsx";
+import { yogaEmail, yogaInstagramUrl } from "../data/constants.js";
+import "../styling/YogaFooter.scss";
 
 const YogaFooter = () => {
   const [privacyOpen, setPrivacyOpen] = useState(false);

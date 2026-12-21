@@ -1,39 +1,20 @@
-import YogaNavbar from "./YogaNavbar.jsx";
-import YogaFooter from "./YogaFooter.jsx";
-import YogaContactForm from "./YogaContactForm.jsx";
-import {
-  yogaNavLinks,
-  yogaStyles,
-  yogaQualifications,
-  yogaEmail,
-} from "./constants.js";
-import "./Yoga.scss";
+import Image from "next/image";
+import heroBg from "../../assets/yoga/hero-bg.webp";
+import YogaNavbar from "./components/YogaNavbar.jsx";
+import YogaFooter from "./components/YogaFooter.jsx";
+import AboutMe from "./components/sections/AboutMe.jsx";
+import TeachingApproach from "./components/sections/TeachingApproach.jsx";
+import Qualifications from "./components/sections/Qualifications.jsx";
+import Upcoming from "./components/sections/Upcoming.jsx";
+import Contact from "./components/sections/Contact.jsx";
+import { yogaStyles } from "./data/constants.js";
+import "./styling/Yoga.scss";
 
-// Extra content for the sections that have some so far; the others only
-// show their title for now.
-const sectionContent = {
-  qualifications: (
-    <ul className="yoga__chips" aria-label="Qualifications">
-      {yogaQualifications.map((qualification) => (
-        <li key={qualification} className="yoga__chip">
-          {qualification}
-        </li>
-      ))}
-    </ul>
-  ),
-  contact: (
-    <>
-      <p className="yoga__contact-intro">
-        Email me at{" "}
-        <a href={`mailto:${yogaEmail}`} className="yoga__text-link">
-          {yogaEmail}
-        </a>{" "}
-        or send me a message via the contact form below:
-      </p>
-      <YogaContactForm />
-    </>
-  ),
-};
+// The sections in page order (keep in step with yogaNavLinks in
+// data/constants.js, which gives the menu its order). Every other one is
+// tinted, starting with the second, so the hero photo fades into a plain
+// seashell section.
+const sections = [AboutMe, TeachingApproach, Qualifications, Upcoming, Contact];
 
 // The yoga subsite (/my-yoga-journey). It has its own navbar, footer and
 // popups on the yoga palette, and shares nothing visible with the web dev
@@ -49,29 +30,41 @@ const YogaPage = () => {
 
       <main id="yoga-main" tabIndex={-1} className="yoga__main">
         <header className="yoga__hero">
-          <p className="yoga__eyebrow">{yogaStyles.join(" · ")}</p>
-          <h1 className="yoga__title">Breathe, Move &amp; Fly</h1>
-          <p className="yoga__tagline">
-            A journey through yoga, movement and self-discovery.
-          </p>
-          <span className="yoga__rule" aria-hidden="true" />
+          {/* Text first: above the photo on small screens, laid over its
+              sky from lg up (see Yoga.scss). */}
+          <div className="yoga__hero-content">
+            <p className="yoga__eyebrow">{yogaStyles.join(" · ")}</p>
+            <h1 className="yoga__title">Breathe, Move &amp; Fly</h1>
+            <p className="yoga__tagline">
+              Breathe with awareness. Move with intention. Fly with freedom.
+            </p>
+            <span className="yoga__rule" aria-hidden="true" />
+          </div>
+          {/* Wheel pose on the beach. Decorative, so empty alt. next/image
+              serves a size and format to suit each screen; preload + eager
+              because it's the first thing seen. The box takes the photo's
+              own shape, so nothing is cropped. */}
+          <div
+            className="yoga__hero-media"
+            style={{ "--hero-aspect": `${heroBg.width} / ${heroBg.height}` }}
+          >
+            <Image
+              src={heroBg}
+              alt=""
+              fill
+              sizes="100vw"
+              preload
+              loading="eager"
+              fetchPriority="high"
+              placeholder="blur"
+              className="yoga__hero-image"
+            />
+          </div>
         </header>
 
-        {yogaNavLinks.map((link, index) => (
-          <section
-            key={link.id}
-            id={link.id}
-            aria-labelledby={`${link.id}-title`}
-            className={`yoga__section ${index % 2 === 0 ? "yoga__section--tinted" : ""}`}
-          >
-            <div className="yoga__section-inner">
-              <h2 id={`${link.id}-title`} className="yoga__section-title">
-                {link.heading}
-              </h2>
-              <span className="yoga__rule" aria-hidden="true" />
-              {sectionContent[link.id]}
-            </div>
-          </section>
+        {sections.map((Section, index) => (
+          // A fixed list, so its position is a stable key.
+          <Section key={index} tinted={index % 2 === 1} />
         ))}
       </main>
 

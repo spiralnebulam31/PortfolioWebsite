@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import "./YogaContactForm.scss";
+import "../styling/YogaContactForm.scss";
 
 // Same EmailJS service, template and key as the web dev site's form
 // (components/Contact/Contact.jsx), and the same field names, so messages
