@@ -38,15 +38,15 @@ export const teachingApproachIntro =
 export const teachingPrinciples = [
   {
     title: "Welcoming to every level",
-    text: "Yoga should feel welcoming and accessible, whether you’re stepping onto the mat for the first time or have practised for years.",
+    text: "Yoga should feel welcoming and accessible, whether you’re stepping onto the mat for the first time or have practised for years. Whatever your age, ability or experience, there is always a way for you to take part.",
   },
   {
     title: "At your own pace",
-    text: "I encourage you to explore movement at your own pace, listening to your body rather than keeping up with anyone else.",
+    text: "I encourage you to explore movement at your own pace, listening to your body rather than keeping up with anyone else. Some days you may want to go further, other days to rest, and both are part of the practice.",
   },
   {
     title: "Breath, mindful movement and challenge",
-    text: "The breath guides every movement, and we breathe and move to prepare both body and mind for stillness. Each practice finds a balance between breath, mindful movement and physical challenge.",
+    text: "The breath guides every movement, and we breathe and move to prepare both body and mind for stillness. Each practice finds a balance between breath, mindful movement and physical challenge, so that challenge never comes at the cost of awareness.",
   },
   {
     title: "A supportive space",
