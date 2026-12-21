@@ -262,6 +262,141 @@ $navbar-offset: vars.rem(88);
     line-height: 1.6;
   }
 
+  // Upcoming classes: one card each, left-aligned (several paragraphs read
+  // more easily that way), on seashell with a gold top edge like the
+  // Teaching Approach cards.
+  &__events {
+    display: flex;
+    flex-direction: column;
+    gap: vars.rem(24);
+    max-width: vars.rem(760);
+    margin: vars.rem(40) auto 0;
+  }
+
+  &__event {
+    padding: vars.rem(32) vars.rem(24);
+    border-top: vars.rem(4) solid yoga.color(gold);
+    border-radius: vars.radius(xl);
+    background: yoga.color(seashell);
+    box-shadow: 0 vars.rem(4) vars.rem(12) rgba(44, 37, 43, 0.08);
+    text-align: left;
+
+    @include mix.respond-to(md) {
+      padding: vars.rem(40) vars.rem(48);
+    }
+  }
+
+  &__event-meta {
+    color: yoga.color(teal);
+    font-size: vars.rem(14);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__event-title {
+    margin-top: vars.rem(8);
+    color: yoga.color(shadow);
+    font-size: vars.rem(24);
+    font-weight: 700;
+    line-height: 1.3;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(28);
+    }
+  }
+
+  &__event-venue {
+    margin-top: vars.rem(4);
+    color: yoga.color(teal);
+    font-weight: 600;
+  }
+
+  &__event-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: vars.rem(8);
+    margin-top: vars.rem(16);
+  }
+
+  &__event-summary {
+    margin-top: vars.rem(20);
+    line-height: 1.7;
+  }
+
+  // The rest of the description, opened with "More info".
+  &__event-description {
+    display: flex;
+    flex-direction: column;
+    gap: vars.rem(12);
+    margin-top: vars.rem(12);
+    line-height: 1.7;
+
+    // display: flex above would otherwise override the hidden attribute.
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // "More info" and "Book your place" side by side, wrapping on narrow
+  // screens.
+  &__event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: vars.rem(12);
+    margin-top: vars.rem(28);
+  }
+
+  // Teal pill button, matching the contact form's Send button.
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: vars.rem(10);
+    padding: vars.rem(12) vars.rem(28);
+    border: vars.rem(2) solid yoga.color(teal);
+    border-radius: vars.radius(full);
+    background: yoga.color(teal);
+    color: yoga.color(seashell);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out,
+      color 150ms ease-in-out;
+
+    &:hover {
+      border-color: yoga.color(shadow);
+      background: yoga.color(shadow);
+    }
+
+    // Secondary style: teal outline on seashell.
+    &--outline {
+      background: transparent;
+      color: yoga.color(teal);
+
+      &:hover {
+        border-color: yoga.color(teal);
+        background: yoga.color(teal);
+        color: yoga.color(seashell);
+      }
+    }
+  }
+
+  // Small chevron drawn from two borders; points down, or up when open.
+  &__chevron {
+    width: vars.rem(8);
+    height: vars.rem(8);
+    margin-top: vars.rem(-4);
+    border-right: vars.rem(2) solid currentColor;
+    border-bottom: vars.rem(2) solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 200ms ease-in-out;
+
+    &--up {
+      margin-top: vars.rem(4);
+      transform: rotate(-135deg);
+    }
+  }
+
   // Qualifications as pill-shaped tags, stacked one per line and centred.
   // align-items: center keeps each pill only as wide as its own text.
   &__chips {
@@ -279,6 +414,12 @@ $navbar-offset: vars.rem(88);
     background: yoga.color(seashell);
     color: yoga.color(shadow);
     font-weight: 600;
+
+    // Smaller variant for the level tags on upcoming classes.
+    &--small {
+      padding: vars.rem(4) vars.rem(12);
+      font-size: vars.rem(14);
+    }
   }
 
   &__contact-intro {

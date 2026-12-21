@@ -54,6 +54,32 @@ export const teachingPrinciples = [
   },
 ];
 
+// Upcoming section: one entry per class, course or event, shown in order.
+// `start`/`end` are ISO dates (YYYY-MM-DD) for the <time> elements, and
+// `startLabel`/`endLabel` how they read on the page. Each paragraph of
+// `description` is a separate string.
+export const upcomingEvents = [
+  {
+    title: "Hatha Yoga: Balancing Breath and Movement",
+    venue: "The Yoga Factory",
+    venueUrl: "https://www.yoga-factory.co.uk/",
+    schedule: "Mondays 7:30am",
+    start: "2027-01-04",
+    startLabel: "4 January",
+    end: "2027-02-01",
+    endLabel: "1 February 2027",
+    tags: ["Beginner-friendly", "Open to all levels"],
+    description: [
+      "Discover the foundations of Hatha yoga through a mindful practice that brings together body, breath and mind.",
+      "Rooted in the traditional principles of Hatha yoga, this class explores the balance between opposing yet complementary energies: the Sun and the Moon, strength and softness, movement and stillness. Through the connection of breath and asana, we’ll explore how moving with awareness can help us cultivate balance, stability and a deeper connection with ourselves.",
+      "Expect a mindful yet engaging practice where we’ll break down postures, explore alignment and build a strong foundation, while discovering how the breath can guide and transform the way we move. Along the way, we’ll also introduce elements of yogic philosophy, pranayama (breathwork), bandhas and mudras.",
+      "Beginner-friendly and open to all levels, this is an opportunity to slow down, explore, learn and reconnect. There’s no need to be flexible or have previous yoga experience. Come as you are, move at your own pace and discover the balance between effort and ease.",
+    ],
+    bookingUrl:
+      "https://momence.com/The-Yoga-Factory/Balancing-Breath-and-Movement---Teacher-Development-Class/148418626",
+  },
+];
+
 export const yogaQualifications = [
   "200 hours Hatha, Vinyasa, Ashtanga",
   "50 hours Aerial Yoga",
