@@ -32,6 +32,12 @@
     font-size: vars.rem(24);
     font-weight: 700;
     text-align: center;
+
+    // Focused programmatically on open (initialFocusRef) only to keep the
+    // modal scrolled to the top — it isn't interactive, so no focus ring.
+    &:focus {
+      outline: none;
+    }
   }
 
   &__date {

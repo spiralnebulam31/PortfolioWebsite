@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import "react-responsive-modal/styles.css";
 import { Modal } from "react-responsive-modal";
 import CloseIcon from "../shared/CloseIcon.jsx";
@@ -12,6 +13,11 @@ import "./ProjectModal.scss";
 // has data for, since lighter entries may not have a full
 // challenge/solution/learnings/techStack breakdown.
 const ProjectModal = ({ project, onClose }) => {
+  // react-responsive-modal focuses the first tabbable element on open, which
+  // for most projects is the Code/Website links at the very bottom — so the
+  // modal opened scrolled to the end. Focusing the title instead keeps it at
+  // the top, and screen readers start reading from the project name.
+  const titleRef = useRef(null);
   const description = project?.description ?? {};
   const hasLinks =
     project &&
@@ -22,6 +28,7 @@ const ProjectModal = ({ project, onClose }) => {
       open={!!project}
       onClose={onClose}
       center
+      initialFocusRef={titleRef}
       closeIcon={<CloseIcon label="Close project details" />}
       classNames={{
         overlay: "modal__overlay",
@@ -39,7 +46,7 @@ const ProjectModal = ({ project, onClose }) => {
             />
           </div>
 
-          <h2 id="project-modal-title" className="project-modal__name">
+          <h2 id="project-modal-title" className="project-modal__name" ref={titleRef} tabIndex={-1}>
             {project.name}
           </h2>
 
