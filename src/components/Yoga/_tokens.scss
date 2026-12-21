@@ -1,0 +1,17 @@
+/**
+ * _tokens.scss — the yoga subsite's colour accessor (Sass only, emits no CSS).
+ *
+ * The values themselves are declared once as --yoga-color-* custom
+ * properties in Yoga.scss. They use their own prefix, and the web dev site's
+ * light/dark theme (--spiral-nebula-color-*) never touches them, so the yoga
+ * pages keep their palette whatever theme a visitor picked on the main site.
+ *
+ * Contrast (WCAG AA needs 4.5:1 for normal text):
+ *   shadow on seashell     13.4:1  main text
+ *   teal on seashell        5.6:1  headings, links, accents
+ *   teal on teal-light      4.8:1  section titles on the tinted bands
+ *   gold on seashell        1.7:1  decoration only (lines, markers), never text
+ */
+@function color($name) {
+  @return var(--yoga-color-#{$name});
+}
