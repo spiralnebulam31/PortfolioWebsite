@@ -29,6 +29,39 @@
     font-size: vars.rem(14);
   }
 
+  &__social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: vars.rem(16);
+  }
+
+  // Icon-only links: a 44px round tap target with the icon centred. Hover
+  // fills the circle with the light teal, keeping the teal icon readable.
+  &__social {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: vars.rem(44);
+    height: vars.rem(44);
+    border-radius: vars.radius(full);
+    color: yoga.color(teal);
+    transition: background-color 150ms ease-in-out;
+
+    &:hover {
+      background: yoga.color(teal-light);
+    }
+
+    &:focus-visible {
+      border-radius: vars.radius(full);
+    }
+  }
+
+  &__social-icon {
+    width: vars.rem(26);
+    height: vars.rem(26);
+  }
+
   &__legal {
     display: flex;
     flex-wrap: wrap;

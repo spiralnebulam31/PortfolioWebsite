@@ -1,0 +1,79 @@
+@use "../../scss/globals/variables" as vars;
+@use "./tokens" as yoga;
+
+// A plain, centred form. Fields are seashell with a teal border, so they
+// stand out on the contact section's light teal band.
+.yoga-form {
+  display: flex;
+  flex-direction: column;
+  gap: vars.rem(16);
+  width: 100%;
+  max-width: vars.rem(520);
+  margin: vars.rem(24) auto 0;
+  text-align: left;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: vars.rem(6);
+  }
+
+  &__label {
+    color: yoga.color(shadow);
+    font-weight: 600;
+  }
+
+  &__input {
+    width: 100%;
+    padding: vars.rem(10) vars.rem(12);
+    border: vars.rem(2) solid yoga.color(teal);
+    border-radius: vars.radius(lg);
+    background: yoga.color(seashell);
+    color: yoga.color(shadow);
+    font-size: vars.rem(16);
+
+    // Dark grey, not gold: the focus ring has to clear 3:1 against the
+    // light teal band behind the field, and gold only manages 1.5:1.
+    &:focus-visible {
+      outline: vars.rem(3) solid yoga.color(shadow);
+      outline-offset: vars.rem(1);
+    }
+  }
+
+  textarea.yoga-form__input {
+    resize: vertical;
+  }
+
+  &__submit {
+    align-self: center;
+    min-width: vars.rem(160);
+    padding: vars.rem(10) vars.rem(24);
+    border-radius: vars.radius(full);
+    background: yoga.color(teal);
+    color: yoga.color(seashell);
+    font-size: vars.rem(18);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background-color 150ms ease-in-out;
+
+    &:hover:not(:disabled) {
+      background: yoga.color(shadow);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+    }
+  }
+
+  &__status {
+    min-height: 1.6em;
+    color: yoga.color(shadow);
+    font-weight: 600;
+    text-align: center;
+
+    &--error {
+      color: #a3261d;
+    }
+  }
+}

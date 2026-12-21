@@ -3,6 +3,9 @@
 import { useState } from "react";
 import YogaPrivacyModal from "./YogaPrivacyModal.jsx";
 import YogaAccessibilityModal from "./YogaAccessibilityModal.jsx";
+import EmailIcon from "./EmailIcon.jsx";
+import InstagramIcon from "./InstagramIcon.jsx";
+import { yogaEmail, yogaInstagramUrl } from "./constants.js";
 import "./YogaFooter.scss";
 
 const YogaFooter = () => {
@@ -16,6 +19,33 @@ const YogaFooter = () => {
           <span className="yoga-footer__copyright-mark">©</span>
           2026 Anastasia Adamoudi
         </p>
+
+        <ul className="yoga-footer__social-links">
+          <li>
+            {/* Icon-only links: aria-label gives them their accessible
+                name, and title shows it as a tooltip on hover. */}
+            <a
+              href={`mailto:${yogaEmail}`}
+              className="yoga-footer__social"
+              aria-label={`Email me at ${yogaEmail}`}
+              title="Email"
+            >
+              <EmailIcon className="yoga-footer__social-icon" />
+            </a>
+          </li>
+          <li>
+            <a
+              href={yogaInstagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="yoga-footer__social"
+              aria-label="Instagram (opens in a new tab)"
+              title="Instagram"
+            >
+              <InstagramIcon className="yoga-footer__social-icon" />
+            </a>
+          </li>
+        </ul>
 
         <div className="yoga-footer__legal">
           <button

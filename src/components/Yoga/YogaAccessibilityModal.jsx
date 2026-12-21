@@ -55,6 +55,7 @@ const YogaAccessibilityModal = ({ isOpen, onClose }) => {
         <li>Every link and button works with a keyboard, with a visible focus outline, and a “Skip to main content” link comes first.</li>
         <li>Pop-ups keep keyboard focus inside them while open, and close with the Escape key, as does the mobile menu.</li>
         <li>Headings, landmarks and labels help screen reader users find their way around.</li>
+        <li>Every contact form field has a visible label, and screen readers announce whether your message was sent.</li>
         <li>All text meets the WCAG AA contrast ratio of at least 4.5:1. The gold colour is only used for decoration, never for text.</li>
         <li>Buttons and controls are at least 24 by 24 pixels, so they’re easy to tap.</li>
         <li>If your device is set to reduce motion, animations and smooth scrolling are turned off.</li>
