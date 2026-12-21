@@ -8,13 +8,16 @@ import {
 } from "../assets/index.js";
 
 // A single unified list, in display order. Every entry has at least
-// `name`/`image`/`description.summary`; the richer fields (challenge,
+// `id`/`name`/`image`/`description.summary`; `id` is the URL slug used for
+// shareable links (/?project=<id>), so keep it unique and don't change it
+// once shared; the richer fields (challenge,
 // solution, learnings, roadmap, techStack, date, repoLink(s), repoLink2Label,
 // privateRepo, websiteLink, articleLink, videoLink, status) are optional — ProjectModal
 // only renders the sections that exist, so a lighter entry just gets a
 // shorter popup instead of needing invented detail.
 export const projects = [
     {
+      id: "garden-genie",
       name: "Garden Genie",
       image: {
         src: gardenGenie,
@@ -52,6 +55,7 @@ export const projects = [
       status: "Complete",
     },
     {
+      id: "life-goats",
       name: "Life Goats",
       image: {
         src: lifeGoats,
@@ -95,6 +99,7 @@ export const projects = [
       status: "Complete, roadmap for future updates in progress",
     },
     {
+      id: "light-a-beacon",
       name: "Light A Beacon",
       image: {
         src: lightABeacon,
@@ -140,6 +145,7 @@ export const projects = [
       status: "Complete, live",
     },
     {
+      id: "golden-keys",
       name: "The Golden Keys",
       image: {
         src: goldenKeys,
@@ -175,6 +181,7 @@ export const projects = [
       status: "Complete, live",
     },
     {
+      id: "greek-art-map",
       name: "Greek Art Map",
       image: {
         src: greekArtMap,
@@ -220,6 +227,7 @@ export const projects = [
   // Commented out (image asset removed) — see conversation history if this
   // ever needs to come back.
   // {
+  //   id: "portfolio-website",
   //   name: "Portfolio Website",
   //   image: { src: portfolio, alt: "Portfolio Website" },
   //   description: {
