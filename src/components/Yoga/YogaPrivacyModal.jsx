@@ -24,8 +24,8 @@ const YogaPrivacyModal = ({ isOpen, onClose }) => {
         Privacy Policy
       </h2>
       <p className="yoga-modal__text yoga-modal__text--centred">
-        If you contact me, I will only use your email address to reply to
-        your message. I will not share your name or email address with any
+        If you contact me by email or through the contact form, I will only
+        use your email address to reply to your message. I will not share your name or email address with any
         third parties.
       </p>
     </Modal>

@@ -102,6 +102,18 @@ $navbar-offset: vars.rem(88);
     }
   }
 
+  &__tagline {
+    max-width: vars.rem(640);
+    margin: vars.rem(16) auto 0;
+    color: yoga.color(shadow);
+    font-size: vars.rem(18);
+    line-height: 1.5;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(22);
+    }
+  }
+
   // Short gold rule under each heading: decoration only, so the gold's low
   // contrast on seashell doesn't matter here.
   &__rule {
@@ -135,6 +147,44 @@ $navbar-offset: vars.rem(88);
 
     @include mix.respond-to(sm) {
       font-size: vars.rem(44);
+    }
+  }
+
+  // Qualifications as pill-shaped tags.
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: vars.rem(12);
+    margin-top: vars.rem(24);
+  }
+
+  &__chip {
+    padding: vars.rem(8) vars.rem(18);
+    border: vars.rem(2) solid yoga.color(teal);
+    border-radius: vars.radius(full);
+    background: yoga.color(seashell);
+    color: yoga.color(shadow);
+    font-weight: 600;
+  }
+
+  &__contact-intro {
+    max-width: vars.rem(640);
+    margin: vars.rem(24) auto 0;
+    font-size: vars.rem(18);
+    line-height: 1.6;
+  }
+
+  &__text-link {
+    color: yoga.color(teal);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: vars.rem(3);
+    // The email address is long; let it wrap on narrow screens.
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: yoga.color(shadow);
     }
   }
 }

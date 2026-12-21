@@ -1,8 +1,8 @@
 import YogaPage from "../../src/components/Yoga/YogaPage.jsx";
 
-const title = "My Yoga Journey | Anastasia Adamoudi, Yoga Teacher";
+const title = "Breathe, Move & Fly | Anastasia Adamoudi, Yoga Teacher";
 const description =
-  "Anastasia Adamoudi, yoga teacher: my yoga journey, my qualifications and how to get in touch.";
+  "A little space dedicated to my yoga practice, training and teaching journey: Hatha, Vinyasa, Ashtanga and Aerial Yoga.";
 
 // The root layout's metadata describes the web dev site, so everything that
 // would otherwise carry over from it is overridden here. openGraph and
