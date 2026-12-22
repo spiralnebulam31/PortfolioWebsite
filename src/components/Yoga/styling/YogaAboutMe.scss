@@ -75,24 +75,32 @@ $arch-radius: 999px 999px vars.rem(24) vars.rem(24);
   }
 
   &__chapter-item + &__chapter-item {
-    margin-top: vars.rem(24);
+    margin-top: vars.rem(8);
 
     @include mix.respond-to(md) {
       margin-top: vars.rem(64);
     }
   }
 
-  // Phones only: a short gold ripple between stacked chapters, matching
-  // the dotted path's colour.
-  &__ripple {
+  // Phones only: a short dotted gold S-curve between stacked chapters,
+  // styled like the desktop path (round dots, 12 units apart). Drawn at
+  // 1:1 with its viewBox so the dots match the desktop spacing.
+  &__connector {
     display: block;
-    width: vars.rem(60);
-    height: vars.rem(12);
-    margin: 0 auto vars.rem(24);
+    width: vars.rem(48);
+    height: vars.rem(72);
+
+    &--flip {
+      transform: scaleX(-1);
+    }
+
+    margin: 0 auto vars.rem(8);
     fill: none;
     stroke: yoga.color(gold);
-    stroke-width: 2.5;
+    stroke-width: 3;
     stroke-linecap: round;
+    stroke-dasharray: 0 12;
+    opacity: 0.8;
 
     @include mix.respond-to(md) {
       display: none;

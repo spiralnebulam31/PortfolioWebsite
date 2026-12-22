@@ -66,12 +66,17 @@
     height: vars.rem(26);
   }
 
+  // Stacked on phones and tablets (no divider); side by side from md up.
   &__legal {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    gap: vars.rem(8);
+    gap: vars.rem(4);
+
+    @include mix.respond-to(md) {
+      flex-direction: row;
+      gap: vars.rem(8);
+    }
   }
 
   // A <button> (it opens a popup), styled to read as a link. min-height
@@ -94,8 +99,13 @@
   }
 
   &__legal-divider {
+    display: none;
     margin-inline: vars.rem(8);
     color: yoga.color(gold);
     font-weight: 700;
+
+    @include mix.respond-to(md) {
+      display: inline;
+    }
   }
 }

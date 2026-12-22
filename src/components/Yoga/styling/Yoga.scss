@@ -32,9 +32,11 @@ body:has(.yoga) {
   }
 }
 
-// Roughly the navbar's height, so in-page links don't hide a section's
-// title underneath it.
-$navbar-offset: vars.rem(88);
+// The navbar's height, so in-page links scroll a section to sit exactly
+// under it, with no gap and nothing hidden. YogaNavbar measures the real
+// height into --yoga-navbar-height; the fallback is its usual height (72px
+// row + 3px border) for the moment before that runs.
+$navbar-offset: var(--yoga-navbar-height, #{vars.rem(75)});
 
 .yoga {
   display: flex;
@@ -86,6 +88,15 @@ $navbar-offset: vars.rem(88);
   &__hero-media {
     position: relative;
     aspect-ratio: var(--hero-aspect);
+    // Below lg the photo is pulled up behind the text, so the text's lower
+    // lines sit on the faded sky, as on desktop. 20vw is 30% of the photo's
+    // height at any width (the photo is 2048×1365), which keeps the overlap
+    // inside the faded band and clear of the pose (from about 40% down).
+    margin-top: -20vw;
+
+    @include mix.respond-to(lg) {
+      margin-top: 0;
+    }
 
     // Seashell fades so the photo blends into the page. The top one is
     // strong behind the text (which ends about 30% down from lg up) and
@@ -121,13 +132,14 @@ $navbar-offset: vars.rem(88);
   }
 
   &__hero-content {
+    position: relative;
+    z-index: 1;
     @include mix.content-container;
-    padding: vars.rem(40) vars.rem(24) vars.rem(32);
+    padding: vars.rem(32) vars.rem(24) 0;
 
     @include mix.respond-to(lg) {
       position: absolute;
       inset: 0 0 auto;
-      z-index: 1;
       padding: vars.rem(32) vars.rem(24) 0;
     }
 

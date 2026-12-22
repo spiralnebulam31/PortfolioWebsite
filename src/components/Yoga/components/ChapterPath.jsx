@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 //
 // Positions come from offsetTop/offsetLeft, which ignore the FadeIn lift,
 // so the path is already in its final place while chapters fade in. Only
-// drawn from md up; on phones the chapters stack and a small ripple
+// drawn from md up; on phones the chapters stack and a short dotted S-curve
 // separates them instead (see YogaAboutMe.scss).
 const GAP = 16; // px between the path's ends and the text
 
