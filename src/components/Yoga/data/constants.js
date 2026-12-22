@@ -4,12 +4,12 @@
 export const yogaNavLinks = [
   {
     id: "about-me",
-    title: "About Me",
+    title: "About me",
     heading: "About Me",
   },
   {
     id: "teaching-approach",
-    title: "Teaching Approach",
+    title: "Teaching approach",
     heading: "Teaching Approach",
   },
   {
@@ -24,7 +24,7 @@ export const yogaNavLinks = [
   },
   {
     id: "contact",
-    title: "Contact",
+    title: "Get in touch",
     heading: "Get in Touch",
   },
 ];
