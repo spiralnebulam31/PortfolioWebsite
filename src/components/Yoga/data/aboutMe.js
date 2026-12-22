@@ -73,7 +73,7 @@ export const aboutChapters = [
     ],
   },
   {
-    title: "A trip in India",
+    title: "Travelling to India",
     when: "November 2026",
     text: [
       "An unexpected change in my work circumstances brought that journey forward, taking me to Rishikesh, where I completed my 200-hour Yoga Teacher Training.",
@@ -86,7 +86,7 @@ export const aboutChapters = [
     ],
   },
   {
-    title: "''Hanging''",
+    title: "Letting go",
     when: "November 2026",
     text: [
       "In Rishikesh I also completed a 50-hour Aerial Yoga training. I’d been going to Trapeze Yoga classes and always enjoyed the freedom I feel on the sling, but I was scared of flips and inversions.",

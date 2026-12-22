@@ -1,11 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { yogaNavLinks } from "../data/constants.js";
 import "../styling/YogaNavbar.scss";
 
 const YogaNavbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef(null);
+
+  // Publishes the navbar's real height (border included) as
+  // --yoga-navbar-height, so menu links scroll each section's title to sit
+  // exactly under the navbar (see .yoga__section's scroll-margin-top). It's
+  // kept up to date, since the height changes when the name wraps on
+  // narrow phones.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty("--yoga-navbar-height", `${nav.offsetHeight}px`);
+    });
+    observer.observe(nav);
+
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--yoga-navbar-height");
+    };
+  }, []);
 
   // While the mobile menu is open, the page behind it can't scroll, and
   // Escape closes it.
@@ -30,7 +52,7 @@ const YogaNavbar = () => {
   }, [mobileOpen]);
 
   return (
-    <nav className="yoga-navbar" aria-label="Main">
+    <nav ref={navRef} className="yoga-navbar" aria-label="Main">
       <div className="yoga-navbar__row">
         {/* Scrolls back to the top without reloading; the real href keeps
             it working (and the address bar clean) without JavaScript. */}

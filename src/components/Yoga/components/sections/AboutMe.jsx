@@ -9,11 +9,17 @@ import {
 } from "../../data/aboutMe.js";
 import "../../styling/YogaAboutMe.scss";
 
-// Small ripple between chapters on phones, where the dotted path isn't
-// drawn. Decorative only.
-const Ripple = () => (
-  <svg className="yoga-about__ripple" viewBox="0 0 60 12" aria-hidden="true" focusable="false">
-    <path d="M2 6 Q 9.5 0 17 6 T 32 6 T 47 6 T 58 6" />
+// Phones only: a short dotted gold S-curve between stacked chapters, the
+// same shape as the path that links the chapters from md up. It alternates
+// direction (--flip), so it zigzags down the page like the desktop path.
+const Connector = ({ flip }) => (
+  <svg
+    className={`yoga-about__connector ${flip ? "yoga-about__connector--flip" : ""}`}
+    viewBox="0 0 48 72"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M6 3 C 6 36, 42 36, 42 69" />
   </svg>
 );
 
@@ -31,7 +37,7 @@ const AboutMe = ({ tinted }) => (
       <ol className="yoga-about__chapters">
         {aboutChapters.map((chapter, index) => (
           <li key={chapter.title} className="yoga-about__chapter-item">
-            {index > 0 && <Ripple />}
+            {index > 0 && <Connector flip={index % 2 === 0} />}
             <FadeIn
               className={`yoga-about__chapter ${index % 2 === 1 ? "yoga-about__chapter--reverse" : ""}`}
             >
