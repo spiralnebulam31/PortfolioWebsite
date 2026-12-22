@@ -57,7 +57,7 @@ const YogaNavbar = () => {
         {/* Scrolls back to the top without reloading; the real href keeps
             it working (and the address bar clean) without JavaScript. */}
         <a
-          href="/my-yoga-journey"
+          href="/breathe-move-fly"
           className="yoga-navbar__brand"
           aria-label="Anastasia Adamoudi, Yoga Teacher, back to top"
           onClick={(event) => {

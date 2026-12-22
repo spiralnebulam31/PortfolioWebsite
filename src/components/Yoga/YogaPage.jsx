@@ -16,7 +16,7 @@ import "./styling/Yoga.scss";
 // seashell section.
 const sections = [AboutMe, TeachingApproach, Qualifications, Upcoming, Contact];
 
-// The yoga subsite (/my-yoga-journey). It has its own navbar, footer and
+// The yoga subsite (/breathe-move-fly). It has its own navbar, footer and
 // popups on the yoga palette, and shares nothing visible with the web dev
 // site.
 const YogaPage = () => {

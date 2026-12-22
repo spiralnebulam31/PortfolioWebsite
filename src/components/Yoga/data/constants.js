@@ -1,5 +1,5 @@
 // The yoga subsite's sections, in page order. `id` is the section's anchor
-// (/my-yoga-journey#qualifications), `title` the menu label and `heading`
+// (/breathe-move-fly#qualifications), `title` the menu label and `heading`
 // the section's own title.
 export const yogaNavLinks = [
   {

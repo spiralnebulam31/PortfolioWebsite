@@ -7,7 +7,7 @@ export default function sitemap() {
       priority: 1,
     },
     {
-      url: "https://www.anastasiaadamoudi.com/my-yoga-journey",
+      url: "https://www.anastasiaadamoudi.com/breathe-move-fly",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,

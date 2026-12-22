@@ -12,11 +12,11 @@ export const metadata = {
   description,
   keywords: ["Anastasia Adamoudi", "yoga teacher", "yoga", "yoga journey"],
   alternates: {
-    canonical: "/my-yoga-journey",
+    canonical: "/breathe-move-fly",
   },
   openGraph: {
     type: "website",
-    url: "/my-yoga-journey",
+    url: "/breathe-move-fly",
     siteName: "Anastasia Adamoudi",
     title,
     description,
