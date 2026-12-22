@@ -1,0 +1,245 @@
+@use "../../../scss/globals/variables" as vars;
+@use "../../../scss/globals/mixins" as mix;
+@use "./tokens" as yoga;
+
+// Arch: rounded top like a temple window or doorway, softly rounded base.
+$arch-radius: 999px 999px vars.rem(24) vars.rem(24);
+
+.yoga-about {
+  max-width: vars.rem(1040);
+  margin: vars.rem(40) auto 0;
+  text-align: left;
+
+  // ── Intro ────────────────────────────────────────────────────────────────
+  &__intro {
+    max-width: vars.rem(720);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__beyond-image {
+    object-fit: cover;
+  }
+
+  &__greeting {
+    color: yoga.color(shadow);
+    font-size: vars.rem(28);
+    font-weight: 700;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(34);
+    }
+  }
+
+  &__intro-text {
+    margin-top: vars.rem(12);
+    font-size: vars.rem(18);
+    line-height: 1.7;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(20);
+    }
+  }
+
+  // ── Chapters ─────────────────────────────────────────────────────────────
+  // Positioned so it's the offsetParent ChapterPath measures from, and so
+  // the dotted path's SVG can cover it.
+  &__journey {
+    position: relative;
+    margin-top: vars.rem(56);
+  }
+
+  // The dotted path (md up), drawn behind the chapters. Round caps on a
+  // zero-length dash turn the line into a row of soft dots.
+  &__path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    path {
+      fill: none;
+      stroke: yoga.color(gold);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 0 12;
+      opacity: 0.8;
+    }
+  }
+
+  // Chapters sit above the path.
+  &__chapters {
+    position: relative;
+  }
+
+  &__chapter-item + &__chapter-item {
+    margin-top: vars.rem(24);
+
+    @include mix.respond-to(md) {
+      margin-top: vars.rem(64);
+    }
+  }
+
+  // Phones only: a short gold ripple between stacked chapters, matching
+  // the dotted path's colour.
+  &__ripple {
+    display: block;
+    width: vars.rem(60);
+    height: vars.rem(12);
+    margin: 0 auto vars.rem(24);
+    fill: none;
+    stroke: yoga.color(gold);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+
+    @include mix.respond-to(md) {
+      display: none;
+    }
+  }
+
+  // Photo and text side by side from md up; every other chapter swaps
+  // sides (--reverse), so the story zigzags down the page.
+  &__chapter {
+    display: grid;
+    gap: vars.rem(24);
+    align-items: center;
+
+    @include mix.respond-to(md) {
+      grid-template-columns: 5fr 6fr;
+      gap: vars.rem(56);
+
+      &--reverse {
+        grid-template-columns: 6fr 5fr;
+
+        .yoga-cluster {
+          order: 2;
+        }
+      }
+    }
+  }
+
+  &__when {
+    color: yoga.color(teal);
+    font-size: vars.rem(14);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__chapter-title {
+    margin-top: vars.rem(4);
+    color: yoga.color(shadow);
+    font-size: vars.rem(30);
+    font-weight: 700;
+
+    @include mix.respond-to(sm) {
+      font-size: vars.rem(36);
+    }
+  }
+
+  &__paragraph {
+    margin-top: vars.rem(12);
+    line-height: 1.7;
+  }
+
+  // ── Beyond the mat ───────────────────────────────────────────────────────
+  // A compact panel: centred heading, then the lead line and a short
+  // bulleted list, both left-aligned.
+  &__beyond {
+    max-width: vars.rem(680);
+    margin: vars.rem(72) auto 0;
+    padding: vars.rem(28) vars.rem(24);
+    border-top: vars.rem(4) solid yoga.color(gold);
+    border-radius: vars.radius(xl);
+    background: yoga.color(teal-light);
+    text-align: center;
+
+    @include mix.respond-to(md) {
+      padding: vars.rem(32) vars.rem(48);
+    }
+  }
+
+  &__beyond-heading {
+    color: yoga.color(shadow);
+    font-size: vars.rem(24);
+    font-weight: 700;
+  }
+
+  &__beyond-lead {
+    margin-top: vars.rem(12);
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  &__beyond-list {
+    display: flex;
+    flex-direction: column;
+    gap: vars.rem(6);
+    // Starts at the left edge too, so the bullets sit under the lead line.
+    margin-top: vars.rem(12);
+    padding-left: vars.rem(20);
+    line-height: 1.6;
+    list-style: disc;
+    text-align: left;
+  }
+
+  &__beyond-emoji {
+    margin-left: vars.rem(6);
+  }
+}
+
+// ── Photo cluster ──────────────────────────────────────────────────────────
+// One large arch photo, with small round photos overlapping its edges. The
+// padding leaves room on the right and below for the circles to sit in.
+.yoga-cluster {
+  position: relative;
+  width: 100%;
+  max-width: vars.rem(320);
+  margin-inline: auto;
+
+  &--1,
+  &--2,
+  &--3 {
+    padding: 0 14% 14% 0;
+  }
+
+  &__main {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: $arch-radius;
+    box-shadow: 0 vars.rem(8) vars.rem(24) rgba(44, 37, 43, 0.12);
+  }
+
+  &__image {
+    object-fit: cover;
+  }
+
+  // Seashell ring so each circle reads as sitting on top of the arch.
+  &__small {
+    position: absolute;
+    width: 36%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: vars.rem(5) solid yoga.color(seashell);
+    border-radius: vars.radius(full);
+    box-shadow: 0 vars.rem(6) vars.rem(16) rgba(44, 37, 43, 0.16);
+
+    &--1 {
+      right: 0;
+      bottom: 0;
+    }
+
+    &--2 {
+      top: 18%;
+      right: 0;
+    }
+
+    &--3 {
+      bottom: 0;
+      left: 0;
+    }
+  }
+}

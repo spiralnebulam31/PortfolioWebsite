@@ -58,7 +58,8 @@ const YogaAccessibilityModal = ({ isOpen, onClose }) => {
         <li>Every contact form field has a visible label, and screen readers announce whether your message was sent.</li>
         <li>All text meets the WCAG AA contrast ratio of at least 4.5:1. The gold colour is only used for decoration, never for text.</li>
         <li>Buttons and controls are at least 24 by 24 pixels, so they’re easy to tap.</li>
-        <li>If your device is set to reduce motion, animations and smooth scrolling are turned off.</li>
+        <li>Photos of me practising have text descriptions for screen readers.</li>
+        <li>If your device is set to reduce motion, smooth scrolling is turned off and content fades in gently without moving.</li>
         <li>The layout adapts to small screens and to zoomed text.</li>
       </ul>
 
